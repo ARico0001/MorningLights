@@ -46,11 +46,9 @@
         </div>
 
         <div class="bg-white p-8 rounded-2xl shadow-xl border border-slate-200">
-            <form action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
 
-                <input type="hidden" name="access_key" value="377110d8-307b-44da-b4a1-19024cf4e218">
-
-                <input type="hidden" name="redirect" value="https://www.morninglightsolutions.com/index.html">
+                <input type="hidden" name="access_key" value="658c75e4-1038-4170-9575-14983a89b0b1">
 
                 <div class="space-y-1">
                     <label class="text-xs font-bold text-slate-600 uppercase tracking-wider">Your Name</label>
@@ -67,9 +65,10 @@
                     <textarea name="message" rows="5" required placeholder="Tell us about your workstations, network setup..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-hidden focus:border-blue-500 focus:bg-white transition resize-none"></textarea>
                 </div>
 
-                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 rounded-xl uppercase tracking-wider text-xs shadow-md transition cursor-pointer">
+                <button id="contact-submit" type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 rounded-xl uppercase tracking-wider text-xs shadow-md transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
                     Submit
                 </button>
+                <p id="contact-feedback" role="status" aria-live="polite" class="text-sm text-center"></p>
             </form>
         </div>
     </main>
@@ -83,5 +82,40 @@
             <p class="italic text-slate-600 text-xs pt-2 font-serif">2 Samuel 23:1-4</p>
         </div>
     </footer>
+
+    <script>
+        const contactForm = document.getElementById("contact-form");
+        const contactSubmit = document.getElementById("contact-submit");
+        const contactFeedback = document.getElementById("contact-feedback");
+
+        contactForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            contactSubmit.disabled = true;
+            contactFeedback.textContent = "Sending your message...";
+
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: "POST",
+                    body: new FormData(contactForm),
+                    headers: { Accept: "application/json" }
+                });
+                const result = await response.json();
+
+                if (!response.ok || result.success !== true) {
+                    contactFeedback.textContent =
+                        result.message || "Your message could not be sent. Please try again or call (951) 216-3277.";
+                    return;
+                }
+
+                contactForm.reset();
+                contactFeedback.textContent = "Thanks! Your message has been sent.";
+            } catch {
+                contactFeedback.textContent =
+                    "Could not reach the form service. Please try again or call (951) 216-3277.";
+            } finally {
+                contactSubmit.disabled = false;
+            }
+        });
+    </script>
 
 </body>
