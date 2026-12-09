@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Morning Light Solutions</title>
+    <link rel="icon" type="image/png" href="flavicon.png">
+    <link rel="apple-touch-icon" href="flavicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -53,6 +55,12 @@
         }
 
         .logo span { color: var(--primary-color); }
+
+        .logo-image {
+            display: block;
+            width: 170px;
+            height: auto;
+        }
 
         nav a {
             margin-left: 28px;
@@ -253,6 +261,25 @@
             background: var(--light-bg);
         }
 
+        .founder-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+            align-items: center;
+            gap: 44px;
+        }
+
+        .founder-copy p {
+            max-width: none;
+        }
+
+        .founder-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 18px 40px rgba(22, 33, 58, 0.14);
+        }
+
         .about-section h2,
         .founder-section h2,
         .services-section h2,
@@ -349,6 +376,7 @@
             nav a { margin-left: 14px; font-size: 14px; }
             .hero { padding: 90px 20px 80px; }
             .hero h1 { font-size: 34px; }
+            .logo-image { width: 135px; }
             .about-section,
             .founder-section,
             .tech-section,
@@ -357,6 +385,10 @@
             .founder-section h2,
             .services-section h2,
             .tech-section h2 { font-size: 28px; }
+            .founder-layout {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
         }
     </style>
 </head>
@@ -364,7 +396,9 @@
 
     <!-- Header / Navigation -->
     <header>
-        <div class="logo">Morning Light <span>Solutions</span></div>
+        <a href="index.html" aria-label="Morning Light Solutions home">
+            <img class="logo-image" src="morning-light-logo.jpg" alt="Morning Light Solutions">
+        </a>
         <nav>
             <a href="index.html">Home</a>
             <a href="services.html">Services</a>
@@ -569,24 +603,31 @@
         <div class="container">
             <h2>Meet the Founder</h2>
 
-            <p>
-                Morning Light Solutions was founded by Amanda, an IT professional with
-                experience in technical support, web development, cloud technologies,
-                project management, and business solutions.
-            </p>
+            <div class="founder-layout">
+                <div class="founder-copy">
+                    <p>
+                        Morning Light Solutions was founded by Amanda, an IT professional with
+                        experience in technical support, web development, cloud technologies,
+                        project management, and business solutions.
+                    </p>
 
-            <p>
-                Through hands-on work with Microsoft Azure, ASP.NET Core, SQL databases,
-                Jira project management systems, and modern web technologies, Amanda has
-                developed a strong foundation for helping clients solve real-world
-                technology challenges.
-            </p>
+                    <p>
+                        Through hands-on work with Microsoft Azure, ASP.NET Core, SQL databases,
+                        Jira project management systems, and modern web technologies, Amanda has
+                        developed a strong foundation for helping clients solve real-world
+                        technology challenges.
+                    </p>
 
-            <p>
-                Driven by continuous learning and a passion for helping others succeed,
-                she combines technical expertise with clear communication and a practical,
-                customer-focused approach to problem solving.
-            </p>
+                    <p>
+                        Driven by continuous learning and a passion for helping others succeed,
+                        she combines technical expertise with clear communication and a practical,
+                        customer-focused approach to problem solving.
+                    </p>
+                </div>
+
+                <img class="founder-image" src="founder-promo.jpg"
+                     alt="Morning Light Solutions founder promoting local IT and web services">
+            </div>
         </div>
     </section>
 
@@ -613,6 +654,10 @@
     <!-- Footer -->
     <footer>
         <p>&copy; 2026 Morning Light Solutions. All rights reserved.</p>
+        <p>
+            <a href="tel:+19512163277" style="color: #dfe8fb;">(951) 216-3277</a>
+            &nbsp;&bull;&nbsp; PO Box 99, Twin Peaks, CA
+        </p>
     </footer>
 
 </body>
